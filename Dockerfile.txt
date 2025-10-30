@@ -1,0 +1,24 @@
+﻿# Usa una imagen base de Python oficial, optimizada para aplicaciones
+FROM python:3.9-slim-buster
+
+# Establece el directorio de trabajo dentro del contenedor
+WORKDIR /app
+
+# Copia el archivo de requisitos (si tienes uno)
+# Si no tienes un requirements.txt, puedes instalar manualmente:
+# RUN pip install streamlit firebase-admin pandas
+
+# Copia el archivo requirements.txt y lo instala
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copia el resto de tu aplicación al directorio de trabajo
+COPY . .
+
+# Haz que el puerto 8501 esté disponible para el mundo exterior
+EXPOSE 8501
+
+# Comando para ejecutar tu aplicación Streamlit cuando el contenedor se inicie
+# Asume que tu archivo principal de Streamlit se llama `main.py`
+# ¡Asegúrate de cambiar `main.py` por el nombre de tu archivo principal!
+ENTRYPOINT ["streamlit", "run", "main.py", "--server.port=8501", "--server.address=0.0.0.0"]
